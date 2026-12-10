@@ -1,0 +1,66 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-6x74.dc.html": {
+      "h": 600,
+      "page": "page-24l3m3",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "LogoSheet.dc.html": {
+      "h": 1364,
+      "title": "최종 로고 시트 · KOCO labs · 코코연구소",
+      "w": 1280,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 6200,
+      "is_interactive": true,
+      "title": "브랜드 페이지 · 데스크톱",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-06T10:05:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {
+    "image-oatmzb": {
+      "alt": "11 최종 로고 시트 — KOCO labs · 코코연구소@2x",
+      "h": 1279,
+      "kind": "image",
+      "src": "/_blob/90c85fb0cd7b209b233a178c0233c241",
+      "w": 1200,
+      "x": -672,
+      "y": 2650
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "LogoSheet.dc.html",
+    "Artboard-6x74.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    },
+    {
+      "id": "page-24l3m3",
+      "name": "Page 2"
+    }
+  ],
+  "title": "KOCO LABS 브랜드 페이지"
+}
