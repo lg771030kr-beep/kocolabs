@@ -99,6 +99,12 @@ design-source/        Claude 디자인 캔버스 원본 파일
 - 제품 랜딩 페이지: 출시 후 제품 줄에 링크 추가
 - 사업자 정보: 사업자 등록 후 바닥글에 추가
 
+## 인트로 영상
+
+- 페이지는 `media/intro/`의 720p 영상을 쓴다 (013 교실, 015 시험, 014 빈 교실). 원본 1080p는 `media/bbanana/`에 그대로 둔다.
+- 압축: 1280×720, H.264 평균 2.2Mbps, 오디오 제거(어차피 음소거 재생). 세 개 합계 13.5MB → 4.1MB.
+- 맥 기본 AVFoundation으로 인코딩했다. ffmpeg가 있다면 같은 결과: `ffmpeg -i in.mp4 -vf scale=1280:720 -c:v libx264 -b:v 2200k -an -movflags +faststart out.mp4`
+
 ## 본문 이미지
 
 - `media/bbanana/bbanana-011.jpg`: "왜 시작했나" 위 강의실 사진 (011.png를 JPG로 변환)
