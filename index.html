@@ -370,7 +370,6 @@ a{color:#5BC285}
     [10800, 'logo',  '', 'final']
   ];
   var LAST = steps.length - 1;
-  var SEEN_KEY = 'kocolabs-intro-seen';
   var stage = -1, timers = [];
   var layers = document.querySelectorAll('[data-layer]');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -405,10 +404,7 @@ a{color:#5BC285}
   }
   function setStage(s) { stage = s; render(); }
   function clear() { timers.forEach(function (t) { clearTimeout(t); }); timers = []; }
-  function finish() {
-    clear(); setStage(LAST);
-    try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
-  }
+  function finish() { clear(); setStage(LAST); }
   function play() {
     clear();
     steps.forEach(function (p, i) {
@@ -423,9 +419,10 @@ a{color:#5BC285}
     else if (btn.dataset.action === 'replay') { setStage(0); play(); }
   });
 
-  // 인트로 도중 스크롤하면 바로 마지막 화면으로
+  // 인트로 도중 스크롤하면 바로 마지막 화면으로 (휠·터치·키보드·스크롤바)
   function skipOnScroll() { if (stage < LAST) finish(); }
   window.addEventListener('wheel', skipOnScroll, { passive: true });
+  window.addEventListener('scroll', function () { if (window.scrollY > 40) skipOnScroll(); }, { passive: true });
   window.addEventListener('touchmove', skipOnScroll, { passive: true });
   window.addEventListener('keydown', function (e) {
     if (['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) !== -1) skipOnScroll();
@@ -438,9 +435,10 @@ a{color:#5BC285}
   });
   document.querySelectorAll('[data-mail-text]').forEach(function (el) { el.textContent = m; });
 
-  var seen = false;
-  try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (e) {}
-  if (seen || reduce || location.hash) finish();
+  // 들어올 때마다 처음부터 재생. 예전 버전이 남긴 '이미 봄' 기록은 지운다.
+  // 동작 줄이기 설정, #products 같은 바로가기 주소, 새로고침으로 이미 아래에 있을 때만 마지막 화면부터.
+  try { localStorage.removeItem('kocolabs-intro-seen'); } catch (e) {}
+  if (reduce || location.hash || window.scrollY > 40) finish();
   else { setStage(0); play(); }
 })();
 </script>
