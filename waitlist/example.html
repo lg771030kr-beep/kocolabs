@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>사전신청 폼 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+body{margin:0;padding:64px 24px;background:#15161A;color:#F4F3EF;font-family:'Pretendard Variable',Pretendard,sans-serif}
+main{max-width:640px;margin:0 auto}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:20px;margin:56px 0 16px}
+p{color:#B9BBC4;line-height:1.7}
+.light{margin-top:56px;padding:32px;border-radius:6px;background:#F4F3EF;color:#15161A}
+.light h2{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<h1>사전신청 폼 예시</h1>
+<p>랜딩에 붙였을 때의 모습입니다. waitlist.js의 ENDPOINT가 비어 있으면 시트로 보내지 않고 완료 화면만 보여 줍니다.</p>
+
+<h2>경험스택 (어두운 배경)</h2>
+<div data-kc-waitlist="exstack"></div>
+
+<div class="light">
+<h2>Clubhouse (밝은 배경)</h2>
+<div data-kc-waitlist="clubhouse"></div>
+</div>
+</main>
+<script src="waitlist.js" defer></script>
+</body>
+</html>

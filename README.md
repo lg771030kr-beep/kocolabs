@@ -31,13 +31,15 @@
 
 ## 본문 순서
 
-인트로 → 메뉴 → 왜 시작했나 → 제품 (캘린더 · 공모전 워커 · 경험스택) → 만든 사람 → 연혁 → 연구원 모집 → 연락
+인트로 → 메뉴 → 왜 시작했나 → 제품 (경험스택 · 이거노!!! 캘린더 · 딸깍공모전 · SNS Studio · Clubhouse) → 만든 사람 → 연혁 → 연구원 모집 → 연락
 
 ## 폴더 구조
 
 ```
 index.html              홈페이지
 logo-sheet.html         로고 시트
+privacy.html            개인정보처리방침 (사전신청 동의가 가리킴)
+waitlist/               사전신청 폼과 Apps Script (waitlist/README.md)
 assets/                 로고 이미지
 media/
   intro/                인트로 영상(720p)과 사진(JPG)
@@ -54,6 +56,25 @@ media/
 - 사진: 가로 2000px, JPG 품질 80 (`sips -s format jpeg -s formatOptions 80 -Z 2000 in.png --out out.jpg`)
 - 제품 이미지: 전시 포스터에서 해당 부분을 4:5로 잘라 냄 (캘린더 잠금화면, 공모전 워커 손·마우스)
 - 첫 방문 전송량은 약 6MB예요. 원본 그대로 쓰던 때는 19.8MB였어요.
+
+## 주소
+
+| 주소 | 내용 |
+|---|---|
+| kocolabs.kr | 코코랩스 홈페이지 (이 저장소) |
+| exstack.kocolabs.kr | 경험스택 랜딩 |
+| app.exstack.kocolabs.kr | 경험스택 앱 |
+| igeonocal.kocolabs.kr | 이거노!!! 캘린더 랜딩 |
+| dkcontest.kocolabs.kr | 딸깍공모전 랜딩 |
+| snss.kocolabs.kr | SNS Studio 랜딩 |
+| clubhouse.kocolabs.kr | Clubhouse 랜딩 |
+| founder.kocolabs.kr | 이건호 포트폴리오 |
+
+흐름은 코코랩스 → 제품 랜딩 → 앱이에요.
+
+- 도메인은 가비아에서 사고, 네임서버를 Cloudflare로 옮겨 DNS는 Cloudflare에서 관리해요.
+- 홈페이지, 랜딩 5개, 포트폴리오는 Cloudflare Pages에 올려요. 저장소마다 Pages 프로젝트를 하나씩 만들고 하위 도메인을 붙여요.
+- 앱은 앱마다 맞는 곳에 따로 올리고, Cloudflare DNS에서 CNAME만 걸어요.
 
 ## 브랜드
 
@@ -82,8 +103,7 @@ media/
 
 ## 공개 전에 할 일
 
-- 배포 주소가 정해지면 `og:image`를 전체 주소(`https://…/media/og-image.jpg`)로 바꾸기
-- 제품 랜딩 페이지 만들기: 카드의 "자세히 보기"가 `/calendar`, `/contest-worker`, `/experience-stack`을 가리켜요. 페이지가 생기기 전에 배포하면 404가 나요.
+- 제품 랜딩 페이지 만들기: 카드의 "자세히 보기"가 아래 하위 도메인을 가리켜요. 도메인을 연결하기 전에는 링크가 열리지 않아요.
 - 사업자 등록 후 바닥글에 사업자 정보 추가
 
 ## 공개 저장소 주의
