@@ -416,7 +416,7 @@ a{color:#5BC285}
   });
 
   // 메일 주소: HTML에 그대로 두면 주소 수집 봇이 긁어 가므로 열린 뒤에 조립
-  var m = ['lg771030', 'naver.com'].join('@');
+  var m = ['lg771030kr', 'gmail.com'].join('@');
   document.querySelectorAll('[data-mail]').forEach(function (a) {
     a.href = 'mailto:' + m + (a.dataset.mail ? '?subject=' + encodeURIComponent(a.dataset.mail) : '');
   });
