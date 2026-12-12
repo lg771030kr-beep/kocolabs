@@ -11,6 +11,14 @@
 
 var ALL_TAB = '전체';
 
+// 시트와 따로 만든 Apps Script 프로젝트라면 시트 주소의 /d/ 와 /edit 사이 값을 넣습니다.
+// 시트의 확장 프로그램 → Apps Script에서 만들었다면 비워 둡니다.
+var SHEET_ID = '';
+
+function book_() {
+  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 // 랜딩의 data-kc-waitlist 값 → 탭 이름. 제품을 추가하면 여기 한 줄 넣고 setup()을 다시 실행합니다.
 var PRODUCTS = {
   exstack: '경험스택',
@@ -68,7 +76,7 @@ function doGet() {
 
 /** 처음 한 번, 그리고 제품을 추가했을 때 실행합니다. 이미 있는 탭과 데이터는 건드리지 않습니다. */
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = book_();
   ss.setSpreadsheetTimeZone('Asia/Seoul');
 
   var all = ss.getSheetByName(ALL_TAB) || ss.insertSheet(ALL_TAB, 0);
@@ -108,7 +116,7 @@ function testSubmit() {
 }
 
 function allSheet_() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ALL_TAB);
+  var sheet = book_().getSheetByName(ALL_TAB);
   if (!sheet) throw new Error("'" + ALL_TAB + "' 탭이 없습니다. setup()을 먼저 실행하세요.");
   return sheet;
 }

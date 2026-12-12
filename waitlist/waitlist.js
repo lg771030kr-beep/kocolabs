@@ -12,7 +12,7 @@
   // Apps Script 웹앱 주소(…/exec).
   // 비워 두면: 내 컴퓨터(localhost, 파일)에서는 저장 없이 화면만 보는 시험 모드,
   // 실제 주소에서는 폼 대신 "사전신청을 곧 엽니다"만 보여 줍니다. 신청을 받은 척하지 않습니다.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby6ExGVijlw8iNQIsXSd8yxvxK0pziy-GIBHZz0KSvpZPbBr10qsuH-i4VB8qZkrLEi/exec';
   var IS_LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var PRIVACY_URL = 'https://kocolabs.kr/privacy.html';
   var PRODUCTS = ['exstack', 'igeonocal', 'dkcontest', 'snss', 'clubhouse'];
