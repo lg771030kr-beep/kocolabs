@@ -1,2 +1,34 @@
+# 이 저장소는 공개(PUBLIC)예요. 아래 파일은 실수로라도 올라가지 않게 막아 둬요.
+
+# 맥·도구
 .DS_Store
 .claude/
+
+# 비밀번호·키·복구 코드
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*recovery*
+*secret*
+*credential*
+
+# 기획·내부 메모 (사업 아이디어는 비공개 저장소나 노션에)
+notes/
+docs/
+drafts/
+private/
+*기획*
+*메모*
+*전략*
+*사업계획*
+*.pdf
+*.docx
+*.hwp
+*.pptx
+*.xlsx
+
+# 원본 미디어는 저장소 밖 "KOCO 미디어 원본" 폴더에 보관
+media/bbanana/
+design-source/
